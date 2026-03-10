@@ -1,0 +1,90 @@
+{
+  "name": "gitlab-security-mr",
+  "displayName": "GitLab Security MR Scanner",
+  "description": "Automatically scan every commit for security vulnerabilities using GitHub Copilot codebase knowledge and create GitLab MRs with findings",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": ">=1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "gitlabSecurityMr.scanAndCreateMR",
+        "title": "GitLab Security: Scan Changes and Create MR"
+      },
+      {
+        "command": "gitlabSecurityMr.fixIssues",
+        "title": "GitLab Security: Fix Issues using Copilot"
+      },
+      {
+        "command": "gitlabSecurityMr.setToken",
+        "title": "GitLab Security: Set Personal Access Token"
+      },
+      {
+        "command": "gitlabSecurityMr.enableAutoScan",
+        "title": "GitLab Security: Enable Auto-Scan on All Commits"
+      },
+      {
+        "command": "gitlabSecurityMr.disableAutoScan",
+        "title": "GitLab Security: Disable Auto-Scan"
+      },
+      {
+        "command": "gitlabSecurityMr.changeScanModel",
+        "title": "GitLab Security: Change Copilot Scan Model"
+      }
+    ],
+    "configuration": {
+      "title": "GitLab Security MR",
+      "properties": {
+        "gitlabSecurityMr.baseUrl": {
+          "type": "string",
+          "default": "https://gitlab.com",
+          "description": "GitLab base URL (supports self-hosted)"
+        },
+        "gitlabSecurityMr.defaultTargetBranch": {
+          "type": "string",
+          "default": "main",
+          "description": "Default target branch for merge requests"
+        },
+        "gitlabSecurityMr.autoScanEnabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically scan for security vulnerabilities on every commit (any branch)"
+        },
+        "gitlabSecurityMr.severityLevels": {
+          "type": "array",
+          "default": ["critical", "high", "medium"],
+          "description": "Severity levels to report (critical, high, medium, low, info)"
+        },
+        "gitlabSecurityMr.createMROnFindings": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically create MR when vulnerabilities are found"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "pretest": "npm run lint",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.10",
+    "@types/node": "22.x",
+    "@types/vscode": "^1.90.0",
+    "@vscode/test-cli": "^0.0.12",
+    "@vscode/test-electron": "^2.5.2",
+    "eslint": "^9.39.2"
+  },
+  "dependencies": {
+    "axios": "^1.13.5"
+  }
+}
